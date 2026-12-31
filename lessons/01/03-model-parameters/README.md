@@ -743,7 +743,7 @@ What could explain this?
 
 **Your hands-on task** — Run the 64-token and 512-token experiment and compare the responses and stop reasons.
 
-**Up next** — In Lesson 1.4, we'll open up the `AIMessage` object, measure actual token consumption and calculate how much our LLM calls cost.
+**Up next** — In [Lesson 1.4](../04-token-usage/README.md), we'll open up the `AIMessage` object, measure actual token consumption and calculate how much our LLM calls cost.
 
 [Back to the 15-module roadmap](../../../ROADMAP.md)
 

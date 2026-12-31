@@ -2,7 +2,7 @@
 
 Work through one project at a time. For each one, predict the behavior, run it, break it deliberately, then turn the failure into a test.
 
-[Start with Lesson 1.1](lessons/01/01-understanding-llms/README.md) · [Lesson 1.2](lessons/01/02-first-llm-call/README.md) · [Lesson 1.3](lessons/01/03-model-parameters/README.md) · [15-module roadmap](ROADMAP.md)
+[Start with Lesson 1.1](lessons/01/01-understanding-llms/README.md) · [Lesson 1.2](lessons/01/02-first-llm-call/README.md) · [Lesson 1.3](lessons/01/03-model-parameters/README.md) · [Lesson 1.4](lessons/01/04-token-usage/README.md) · [15-module roadmap](ROADMAP.md)
 
 ## Earlier practice project · Concert scout
 
