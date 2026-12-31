@@ -26,7 +26,7 @@ Start with a single model call, build a tool-using assistant, then measure how w
 2. **1.2** [How do you talk to an LLM using Python?](lessons/01/02-first-llm-call/README.md)
 3. **1.3** [How much control do we have over an LLM's responses?](lessons/01/03-model-parameters/README.md)
 4. **1.4** [How much does an LLM call actually cost?](lessons/01/04-token-usage/README.md)
-5. **1.5** Stream a response
+5. **1.5** [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md)
 6. **1.6** Handle errors, retries and timeouts
 7. **1.7** Build the LLM Playground
 8. **1.8** Complete the assessment and coding challenge

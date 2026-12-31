@@ -320,7 +320,7 @@ Try all five questions before opening the answer key at the bottom.
 
 ---
 
-**Up next** — In Lesson 1.5, we'll explore why ChatGPT and Claude can display words as they're generated, while our Python application waits for the entire response to arrive.
+**Up next** — In [Lesson 1.5](../05-streaming/README.md), we'll explore why ChatGPT and Claude can display words as they're generated, while our Python application waits for the entire response to arrive.
 
 We'll implement **streaming** ourselves.
 
