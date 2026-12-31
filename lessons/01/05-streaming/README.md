@@ -275,7 +275,7 @@ Try answering these before reading the answer key.
 
 ---
 
-**Up next — Lesson 1.6** — What happens when a model call fails halfway through? We'll explore errors, retries and timeouts.
+**Up next — [Lesson 1.6](../06-error-handling/README.md)** — What happens when a model call fails halfway through? We'll explore errors, retries and timeouts.
 
 **References and verification**
 
