@@ -1,0 +1,34 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Only course materials and project setup belong at the repository root.
+/*
+!/.gitignore
+!/.python-version
+!/README.md
+!/ROADMAP.md
+!/lessons/
+!/labs/
+!/main.py
+!/pyproject.toml
+!/uv.lock
+
+# Local credentials and private workspace files at any depth
+.env
+.env.*
+.agents/
+.codex/
+.claude/
+skills/
+SKILL.md
+AGENTS.md
+TRACKER.md
+.DS_Store
