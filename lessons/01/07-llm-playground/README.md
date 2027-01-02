@@ -84,7 +84,7 @@ Run the same command again. This starts one more paid request. When the first te
 
 **Measure what the user saw, how long they waited and what the request cost. When a measurement is missing, keep it unknown.**
 
-In Lesson 1.8, you'll decide what evidence you need before choosing a prompt for your app.
+**[Playground challenge](../../../PROJECTS.md#1-llm-playground)** — Does each itinerary give you one attraction and one specific food for each of the five days? Use completeness, time and cost to explain which prompt you'd choose.
 
 ## Knowledge check
 

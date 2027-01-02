@@ -8,7 +8,7 @@ Learn to build an AI application in Python, starting with a single request to Cl
 
 | Module | Lessons | What you'll learn | What you'll build |
 | --- | --- | --- | --- |
-| [1. Understanding LLMs](#module-1-understanding-llms) | 1.1–1.8 | Model behavior, configuration, cost and reliability | [LLM Playground](PROJECTS.md#1-llm-playground) |
+| [1. Understanding LLMs](#module-1-understanding-llms) | 1.1–1.7 | Model behavior, configuration, cost and reliability | [LLM Playground](PROJECTS.md#1-llm-playground) |
 | [2. Structured AI applications](#module-2-structured-ai-applications) | 2.1–2.4 | Prompts, conversation history and validated data | [Request processor](PROJECTS.md#2-request-processor) |
 | [3. Tools, agents and memory](#module-3-tools-agents-and-memory) | 3.1–3.6 | Tool calling, middleware and context management | [Event concierge](PROJECTS.md#3-event-concierge) |
 | [4. Retrieval-augmented generation](#module-4-retrieval-augmented-generation) | 4.1–4.4 | Document search, citations and evaluation | [Policy assistant](PROJECTS.md#4-policy-assistant) |
@@ -29,7 +29,6 @@ Before you let a large language model (LLM) act for a customer, learn what affec
 | 1.5 | [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md) | Streaming, response chunks, time to first text, total latency and reconstructing the answer. [Lab · Stream a response](labs/1.5.py) |
 | 1.6 | [What happens when your AI application stops responding?](lessons/01/06-error-handling/README.md) | Authentication, rate limits, timeouts, retries, interrupted streams and error messages. [Lab · Handle errors](labs/1.6.py) |
 | 1.7 | [Can you build your own LLM Playground?](lessons/01/07-llm-playground/README.md) | Combine configurable requests, streaming, timing, usage and error handling. Compare two prompts on the same task. [Lab · LLM Playground](labs/1.7.py) |
-| 1.8 | Which prompt would you ship, and how would you prove it's better? | Define success criteria, check completeness and justify a prompt choice using quality, latency and cost. |
 
 <details>
 <summary><strong>Inside Lessons 1.1–1.7</strong> · Jump directly to a section</summary>
