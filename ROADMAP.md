@@ -28,11 +28,11 @@ Before you let a large language model (LLM) act for a customer, learn what affec
 | 1.4 | [How much does an LLM call actually cost?](lessons/01/04-token-usage/README.md) | Usage metadata, input and output rates, cost per task and estimates at scale. [Lab · Calculate cost](labs/1.4.py) |
 | 1.5 | [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md) | Streaming, response chunks, time to first text, total latency and reconstructing the answer. [Lab · Stream a response](labs/1.5.py) |
 | 1.6 | [What happens when your AI application stops responding?](lessons/01/06-error-handling/README.md) | Authentication, rate limits, timeouts, retries, interrupted streams and error messages. [Lab · Handle errors](labs/1.6.py) |
-| 1.7 | Can you build your own LLM Playground? | Combine configurable requests, streaming, timing, usage and error handling. Compare two prompts on the same task. |
+| 1.7 | [Can you build your own LLM Playground?](lessons/01/07-llm-playground/README.md) | Combine configurable requests, streaming, timing, usage and error handling. Compare two prompts on the same task. [Lab · LLM Playground](labs/1.7.py) |
 | 1.8 | Which prompt would you ship, and how would you prove it's better? | Define success criteria, check completeness and justify a prompt choice using quality, latency and cost. |
 
 <details>
-<summary><strong>Inside Lessons 1.1–1.6</strong> · Jump directly to a section</summary>
+<summary><strong>Inside Lessons 1.1–1.7</strong> · Jump directly to a section</summary>
 
 **1.1 · How does an LLM actually work?**
 
@@ -92,6 +92,13 @@ Before you let a large language model (LLM) act for a customer, learn what affec
 4. [What happens when all retries fail?](lessons/01/06-error-handling/README.md#4-what-happens-when-all-retries-fail)
 5. [Practice lab — Build a more reliable travel assistant](lessons/01/06-error-handling/README.md#5-practice-lab--build-a-more-reliable-travel-assistant)
 6. [What if streaming fails halfway through?](lessons/01/06-error-handling/README.md#6-what-if-streaming-fails-halfway-through)
+
+**1.7 · Can you build your own LLM Playground?**
+
+1. [Change one thing](lessons/01/07-llm-playground/README.md#1-change-one-thing)
+2. [Watch the answer arrive](lessons/01/07-llm-playground/README.md#2-watch-the-answer-arrive)
+3. [Compare the reports](lessons/01/07-llm-playground/README.md#3-compare-the-reports)
+4. [Interrupt a response](lessons/01/07-llm-playground/README.md#4-interrupt-a-response)
 
 </details>
 

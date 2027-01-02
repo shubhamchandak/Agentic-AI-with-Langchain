@@ -6,7 +6,7 @@ Start with a single message to Claude. Learn how an AI agent chooses its next st
 
 **[Start learning →](lessons/01/01-understanding-llms/README.md)** &nbsp; · &nbsp; [Roadmap](ROADMAP.md) &nbsp; · &nbsp; [Python labs](labs/README.md) &nbsp; · &nbsp; [Projects](PROJECTS.md)
 
-*Self-paced · Basic Python · 7 modules · 32 lessons · 6 available now*
+*Self-paced · Basic Python · 7 modules · 32 lessons · 7 available now*
 
 ## 🎯 What you'll learn
 
@@ -31,7 +31,7 @@ Expand a stage to see the questions you'll tackle. Linked lessons are ready to r
 - 1.4 · [How much does an LLM call actually cost?](lessons/01/04-token-usage/README.md)
 - 1.5 · [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md)
 - 1.6 · [What happens when your AI application stops responding?](lessons/01/06-error-handling/README.md)
-- 1.7 · Can you build your own LLM Playground?
+- 1.7 · [Can you build your own LLM Playground?](lessons/01/07-llm-playground/README.md)
 - 1.8 · Which prompt would you ship, and how would you prove it's better?
 
 **2. Prompts and structured output**

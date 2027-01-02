@@ -48,6 +48,16 @@ uv run --locked python labs/1.6.py
 
 A successful run prints a travel plan. For a predictable failure without an API call, use the simulated timeout experiment in the lesson. Compare the error shown to the user with the one for an invalid key.
 
+### 1.7 · Can you build your own LLM Playground?
+
+[Read the lesson](../lessons/01/07-llm-playground/README.md) · [View the code](1.7.py)
+
+```bash
+uv run --locked python labs/1.7.py
+```
+
+Compare first text, total time, token usage, estimated cost and stop reason for two prompts. The default run makes two paid requests. The optional timeout exercise also starts a paid request.
+
 ## Set up Python
 
 Install [Git](https://git-scm.com/downloads) to download the repository and [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage Python and the project dependencies. This repository uses Python 3.14. Run the following commands in a terminal. If you already have the repository, start with `uv sync --locked` from the folder containing `pyproject.toml`.
