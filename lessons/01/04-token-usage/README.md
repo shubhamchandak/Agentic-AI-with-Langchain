@@ -324,7 +324,7 @@ Try all five questions before opening the answer key at the bottom.
 
 We'll implement **streaming** ourselves.
 
-[Back to the 15-module roadmap](../../../ROADMAP.md)
+[Back to the course roadmap](../../../ROADMAP.md)
 
 *Verified on 31 December 2026 against the [LangChain documentation](https://docs.langchain.com/oss/python/langchain/messages#token-usage), [UsageMetadata API reference](https://reference.langchain.com/python/langchain-core/langchain_core/messages/ai/UsageMetadata) and Anthropic's pricing documentation. Token extraction and cost calculations were tested locally using simulated responses. No paid API calls were made during verification.*
 

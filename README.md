@@ -1,110 +1,112 @@
-# Agentic AI Engineering · Course 1
+# Agentic AI with LangChain
 
-[Start with Lesson 1.1](lessons/01/01-understanding-llms/README.md) · [Available labs](#lessons-and-labs) · [Project checkpoints](ROADMAP.md) · [Future courses](FUTURE_COURSES.md)
+**How does an AI decide when to answer, when to run your code and when to ask you first?**
 
-> “My concert was postponed. I transferred one of my two tickets to a friend. Can I get my money back?”
+Start with a single message to Claude. Learn how an AI agent chooses its next step, then build one you can test, debug and deploy in Python.
 
-An AI assistant can write a convincing reply in seconds. **What would you need to check before you trusted it to act?**
+**[Start learning →](lessons/01/01-understanding-llms/README.md)** &nbsp; · &nbsp; [Roadmap](ROADMAP.md) &nbsp; · &nbsp; [Python labs](labs/README.md) &nbsp; · &nbsp; [Projects](PROJECTS.md)
 
-In this course you'll build **Encore**, a customer support application for a fictional concert ticketing company. You'll teach it to find a booking, look up the right policy, explain what it found and ask a person to review a refund. Then you'll crash the application halfway through a refund and see whether it can recover safely.
+*Self-paced · Basic Python · 7 modules · 32 lessons · 6 available now*
 
-You'll start with one model call in Python. As the application grows, you'll decide which steps belong to the model, which rules Python must enforce and when a person needs to take over. All customer records are fictional and payments are simulated.
+## 🎯 What you'll learn
 
-## Start here
+- **Understand LLMs.** Explain why answers vary and measure what they cost.
+- **Build agents.** Connect Python tools, manage memory and limit repeated calls.
+- **Search documents.** Use retrieval-augmented generation (RAG) to answer with citations.
+- **Design workflows.** Pause for human approval and resume safely with LangGraph.
+- **Ship and improve.** Deploy a FastAPI service and trace failures with LangSmith.
 
-You'll need basic Python and familiarity with APIs. We use **Python, LangChain and Claude** in the examples. Lesson 1.2 walks you through model access and configuration. This repository uses Python 3.14 and `uv`.
+## 🧭 Learning path
 
-**Lessons 1.1–1.6 and four Python labs are available now.** The LLM Playground comes next. The remaining lessons and Encore projects below are planned.
+Expand a stage to see the questions you'll tackle. Linked lessons are ready to read. The rest are planned.
 
-### Lessons and labs
+<details>
+<summary><strong>Understand the model</strong> · Modules 1–2 · Prompts, cost and structured output</summary>
 
-| Lesson | Question | Try it |
-| --- | --- | --- |
-| 1.1 | [How does an LLM actually work?](lessons/01/01-understanding-llms/README.md) | Predict what a model will remember. |
-| 1.2 | [How do you talk to an LLM using Python?](lessons/01/02-first-llm-call/README.md) | Build a translator and inspect the response. |
-| 1.3 | [How much control do we have over an LLM's responses?](lessons/01/03-model-parameters/README.md) | [Compare two output limits](labs/1.3.py) |
-| 1.4 | [How much does an LLM call actually cost?](lessons/01/04-token-usage/README.md) | [Calculate cost from token usage](labs/1.4.py) |
-| 1.5 | [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md) | [Assemble a streamed response](labs/1.5.py) |
-| 1.6 | [What happens when your AI application stops responding?](lessons/01/06-error-handling/README.md) | [Handle a failed request](labs/1.6.py) |
+**1. Understanding LLMs**
 
-To try the output limits lab from this checkout, set `ANTHROPIC_API_KEY` in a local `.env` file as shown in [Lesson 1.2](lessons/01/02-first-llm-call/README.md#setting-up-the-environment). The dependencies are already listed in the project. Run these commands from the repository root. The labs send prompts to Anthropic and can incur API charges.
+- 1.1 · [How does an LLM actually work?](lessons/01/01-understanding-llms/README.md)
+- 1.2 · [How do you talk to an LLM using Python?](lessons/01/02-first-llm-call/README.md)
+- 1.3 · [How much control do we have over an LLM's responses?](lessons/01/03-model-parameters/README.md)
+- 1.4 · [How much does an LLM call actually cost?](lessons/01/04-token-usage/README.md)
+- 1.5 · [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md)
+- 1.6 · [What happens when your AI application stops responding?](lessons/01/06-error-handling/README.md)
+- 1.7 · Can you build your own LLM Playground?
+- 1.8 · Which prompt would you ship, and how would you prove it's better?
 
-```bash
-uv sync --locked
-uv run --locked python labs/1.3.py
-```
+**2. Prompts and structured output**
 
-**Try this first.** Before running the lab, predict what will happen at 64 and 512 output tokens. Did the model give all three translations *and* a usage tip for each? Compare your answer with the reported stop reason. That's your first evaluation of an AI application.
+- 2.1 · How does an LLM know what “make it shorter” refers to?
+- 2.2 · Can a few examples teach a model to sort unfamiliar requests?
+- 2.3 · How do you get an answer your Python code can actually use?
+- 2.4 · When should an AI ask a follow-up question instead of guessing?
 
-## What you'll build next
+</details>
 
-Each module ends with something you can demonstrate. Run it, change one condition, then turn the failure you discover into a repeatable test. Use the [project checkpoints](ROADMAP.md) to decide when you're ready to move on.
+<details>
+<summary><strong>Build an agent</strong> · Modules 3–5 · Tools, memory, retrieval and workflows</summary>
 
-### 1. Finish the LLM Playground
+**3. Tools, agents and memory**
 
-Combine the experiments above into a tool for choosing between prompts.
+- 3.1 · How can an LLM look up information it was never trained on?
+- 3.2 · When an LLM calls a tool, who actually runs the code?
+- 3.3 · How does an agent decide what to do next?
+- 3.4 · What stops an agent from calling the same tool forever?
+- 3.5 · How does an agent remember you without mixing you up with someone else?
+- 3.6 · What should an agent remember tomorrow, and what should it forget?
 
-- **1.7** Build the Playground. Stream the answer and measure completeness, latency, token usage and estimated cost.
-- **1.8** Take the coding challenge. Compare two prompts on the same task and defend your choice using the results.
+**4. Search and retrieval-augmented generation**
 
-### 2. Turn customer messages into support requests
+- 4.1 · How can a search for “money back” find a page about refunds?
+- 4.2 · How do you turn a pile of documents into a searchable knowledge base?
+- 4.3 · Can your AI show exactly where it found an answer?
+- 4.4 · Did the AI get it wrong, or did it read the wrong page?
 
-**Project · Encore request processor.** A customer says their concert was cancelled but leaves out the booking ID. Ask for the missing detail and keep the cancellation claim separate from verified event data.
+**5. Workflows with LangGraph**
 
-- **2.1** Use message roles and conversation history to understand follow-up questions.
-- **2.2** Classify requests with prompt templates, examples and a set of test messages.
-- **2.3** Define the fields your application needs and validate structured model output with Pydantic.
-- **2.4** Handle missing details, ambiguous requests and refusals. Write regression tests with pytest.
+- 5.1 · When do you need an agent, and when is a Python function enough?
+- 5.2 · How do you make sure an AI follows your business rules?
+- 5.3 · Can an agent wait for a human and pick up where it left off?
+- 5.4 · What if the payment went through but your app never got the reply?
 
-### 3. Build an agent that can investigate a booking
+</details>
 
-**Project · Encore event concierge.** Find two tickets under ₹4,000 including fees, then handle a follow-up about an existing booking. The application checks the price and the signed-in customer's access.
+<details>
+<summary><strong>Deploy and debug</strong> · Modules 6–7 · Testing, monitoring and capstone</summary>
 
-- **3.1** Turn Python functions into tools for event search, availability and booking lookup.
-- **3.2** Follow a tool call by hand, from the model's request to Python's result and the final answer.
-- **3.3** Build the agent loop with LangChain's `create_agent` and inspect the steps it takes.
-- **3.4** Use middleware to limit calls, handle tool failures and stop repeated searches.
-- **3.5** Keep a conversation across turns and pass trusted user identity separately from chat messages.
-- **3.6** Save preferences across sessions. Practise context engineering by selecting relevant history and tools for each request.
+**6. Testing, deployment and monitoring**
 
-### 4. Answer policy questions with evidence
+- 6.1 · How do you know your agent got better after you changed the prompt?
+- 6.2 · How do you turn a local Python script into an AI service?
+- 6.3 · What if a document tells your agent to ignore its instructions?
+- 6.4 · It works on your laptop. Will it survive a server restart?
 
-**Project · Encore policy assistant.** Answer a refund question with a citation to the applicable policy. If the documents don't cover travel expenses, say so.
+**7. Independent capstone**
 
-- **4.1** Use embeddings to find passages that express the same idea in different words.
-- **4.2** Load and split documents. Store searchable passages with source, section and version metadata.
-- **4.3** Build retrieval-augmented generation (RAG). Retrieve evidence first, then generate a cited answer.
-- **4.4** Test retrieval and answer quality separately. Give the agent a policy search tool and compare when it chooses to use it.
+- 7.1 · Your agent gave the wrong answer in production. Where do you look first?
+- 7.2 · Would you trust your agent with real users?
 
-### 5. Make refunds safe to resume
+</details>
 
-**Project · Encore refund workflow.** A reviewer approves a refund. The simulated payment service accepts it, but the connection drops before Encore gets confirmation. What should happen when the customer tries again?
+[Explore the detailed syllabus and subtopics →](ROADMAP.md)
 
-- **5.1** Decide when a workflow is preferable to an agent. Model the process with LangGraph state, nodes and edges.
-- **5.2** Route requests using verified ownership, ticket status and eligibility rules. Escalate unresolved cases with a summary.
-- **5.3** Save progress, pause for human review and resume after a restart.
-- **5.4** Make retries safe with a stable transaction identifier and a check of the previous result.
+## 💡 Try a question
 
-### 6. Test, deploy and operate Encore
+You call the same large language model (LLM) twice. First you say, “My name is Maya.” Then you ask, “What's my name?”
 
-**Project · Encore support API.** Give customers and reviewers different permissions. Make a failed request easy to trace, reproduce and fix.
+<details>
+<summary><strong>Will it remember?</strong></summary>
 
-- **6.1** Inspect LangSmith traces and compare two versions on the same cases for correctness, cost and latency.
-- **6.2** Expose chat, booking lookup and refund review through an authenticated FastAPI service.
-- **6.3** Test cross-account access, misleading instructions in documents and attempts to bypass approval.
-- **6.4** Package the service with Docker, deploy it with persistent storage and verify logs, health checks and recovery.
+If the second call sends only the question and there's no saved history, the model has no way to know. Include the first message in the second request and it can use your name. That small change is the starting point for agent memory.
 
-**Integration demo** — Compare a direct Python tool with the same booking lookup exposed through the Model Context Protocol (MCP). Discuss when a separate integration service earns its complexity.
+[Explore the experiment in Lesson 1.1](lessons/01/01-understanding-llms/README.md#5-does-an-llm-remember-you)
 
-### 7. Deliver the capstone independently
+</details>
 
-**Project · Encore release and incident review.** Take responsibility for a change to a working system.
+## 🧪 Learn by doing
 
-- **7.1** Investigate an incident such as a stale citation, a duplicate refund attempt or a spike in model calls. Reproduce it, fix it and add a regression test.
-- **7.2** Ship a reproducible release. Demonstrate a customer conversation, a human review and recovery from a failure. Explain your design choices and remaining risks.
+- **Read** [How does an LLM actually work?](lessons/01/01-understanding-llms/README.md) without an API key.
+- **Experiment** with [output limits, cost, streaming and retries](labs/README.md#choose-a-lab). Live calls may incur charges.
+- **Build** an [LLM Playground](PROJECTS.md#1-llm-playground) and a [customer support agent](PROJECTS.md#7-encore-release-and-incident-review) using fictional data.
 
-## What goes in your portfolio?
-
-A reviewer should be able to run your application, inspect a decision and see how you know it works. Include an architecture diagram, setup instructions, fictional test data, automated tests, a measured evaluation report and a short incident write-up.
-
-Use the [Encore acceptance scenarios](ROADMAP.md#capstone-review) for your demo. When you're ready to explore a specialization, see [future courses and projects](FUTURE_COURSES.md).
+[Set up Python](labs/README.md#set-up-python) · [Review the capstone](PROJECTS.md#capstone-review) · [Explore future courses](FUTURE_COURSES.md)

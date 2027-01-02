@@ -745,7 +745,7 @@ What could explain this?
 
 **Up next** — In [Lesson 1.4](../04-token-usage/README.md), we'll open up the `AIMessage` object, measure actual token consumption and calculate how much our LLM calls cost.
 
-[Back to the 15-module roadmap](../../../ROADMAP.md)
+[Back to the course roadmap](../../../ROADMAP.md)
 
 ---
 

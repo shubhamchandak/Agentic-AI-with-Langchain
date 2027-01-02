@@ -620,7 +620,7 @@ That last decision becomes particularly important when we start building agents.
 
 **Up next** — In [Lesson 1.3](../03-model-parameters/README.md), we'll experiment with model parameters. Can we influence how predictable a response is? Can we control how much text a model generates? Let's find out.
 
-[Back to the 15-module roadmap](../../../ROADMAP.md)
+[Back to the course roadmap](../../../ROADMAP.md)
 
 ---
 

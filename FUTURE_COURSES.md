@@ -1,8 +1,10 @@
-# Future courses and capstone projects
+# Agentic AI with LangChain · Future courses
 
-[Course 1 · Agentic AI Engineering](README.md) · [Encore project checkpoints](ROADMAP.md)
+[Course 1 introduction](README.md) · [Course 1 lessons](ROADMAP.md) · [Course 1 projects](PROJECTS.md)
 
-These are proposed short specializations. Each starts with a problem you can encounter after shipping an AI application and ends with an independent project. Choose the problem you want to solve next. Course 1 stands on its own.
+Course 1 teaches you to build **Encore**, a Python application that searches concert policies, looks up bookings and routes simulated refunds for human review. It covers the basics of tools, document search, workflows and evaluation.
+
+The six courses below are **proposed specializations**. Each explores one engineering problem through a separate capstone. You can choose by interest once you can build and test a basic agent in Python. The course numbers are for reference. You can complete Course 1 on its own.
 
 | If you're asking… | Explore |
 | --- | --- |
@@ -17,7 +19,7 @@ These are proposed short specializations. Each starts with a problem you can enc
 
 **PolicyLens · Search changing company policies.** An employee wants to compare a travel policy from a previous year with today's version. The documents include scanned tables, revisions and restricted sections.
 
-Explore document parsing, chunking experiments, hybrid search, reranking, metadata filters, access control and retrieval evaluation.
+Retrieval-augmented generation (RAG) uses retrieved documents as evidence for a model’s answer. Explore document parsing, chunking experiments, hybrid search, reranking, metadata filters, access control and retrieval evaluation.
 
 **Capstone test** — Compare two retrieval strategies on the same questions. Show the correct version and page for each claim, measure retrieval errors and verify that restricted passages stay out of unauthorized results.
 
@@ -25,7 +27,7 @@ Explore document parsing, chunking experiments, hybrid search, reranking, metada
 
 **Resolve · Coordinate a simulated insurance claim.** A claim arrives with incomplete evidence. Several checks can run in parallel, but the process may wait days for a document and a human decision.
 
-Explore subgraphs, parallel execution, state updates, durable checkpoints, replay and recovery when an external operation partly succeeds.
+Use LangGraph to coordinate the steps of the claim. Explore subgraphs, parallel execution, state updates, durable checkpoints, replay and recovery when an external operation partly succeeds.
 
 **Capstone test** — Interrupt the process at different stages. Recover the pending claim, preserve completed checks and demonstrate that resuming creates no duplicate requests. A human reviewer makes the final decision.
 
@@ -41,7 +43,7 @@ Build a Model Context Protocol (MCP) server and clients. Explore tool discovery,
 
 **BriefRoom · Produce a research brief with verifiable sources.** Start with a single research agent. Then divide the work among researchers and a reviewer.
 
-Explore delegation, handoffs, context isolation, planning, skills, file permissions, sandboxed execution and asynchronous subagents.
+Use Deep Agents to plan work and delegate subtasks. Explore handoffs, context isolation, skills, file permissions, sandboxed execution and asynchronous subagents.
 
 **Capstone test** — Run both designs on the same research assignments. Compare supported claims, missed evidence, time and cost. Recommend the simpler design when delegation offers no measurable benefit.
 
@@ -49,7 +51,7 @@ Explore delegation, handoffs, context isolation, planning, skills, file permissi
 
 **Agent Reliability Lab · Investigate a problematic release.** A support application has become slower and more expensive. Customers also report incorrect answers. Start with Encore or an equivalent service.
 
-Explore tracing, offline and online evaluation, human review of model-based graders, model routing, caching, load testing, release checks and rollback.
+LLMOps covers how teams evaluate, release and maintain applications powered by large language models. Explore tracing, offline and online evaluation, human review of model-based graders, model routing, caching, load testing, release checks and rollback.
 
 **Capstone test** — Reproduce the regression, isolate a cause and compare the fix with the original version under equivalent conditions. Write a measured before-and-after report and a rollback plan.
 

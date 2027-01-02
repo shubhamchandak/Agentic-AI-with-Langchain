@@ -1,81 +1,180 @@
-# Course 1 · Project roadmap
+# Agentic AI with LangChain · Course roadmap
 
-[Course home and lesson plan](README.md) · [Start with Lesson 1.1](lessons/01/01-understanding-llms/README.md) · [Future courses](FUTURE_COURSES.md)
+[Course home](README.md) · [Setup and labs](labs/README.md) · [Project briefs](PROJECTS.md) · [Future courses](FUTURE_COURSES.md)
 
-Use this page as a build checklist. First get a small example working. Then change one condition and predict what should happen. Save the input, expected behavior and result so you can run the check again after your next change.
+Learn to build an AI application in Python, starting with a single request to Claude. First you'll measure how a language model behaves. Then you'll build **Encore**, a fictional ticketing assistant that investigates bookings, cites policies and sends refund requests to a human reviewer.
 
-The first six lessons are available. The projects below describe what you'll build as the course develops.
+**How to use this syllabus** — Start with [Lesson 1.1](lessons/01/01-understanding-llms/README.md). Follow the numbered lessons in order and use the project at the end of each module to practise independently. Linked titles open available lessons. Plain-text titles show planned lessons. A lab link opens the Python file for that experiment.
 
-## 1. LLM Playground
+| Module | Lessons | What you'll learn | What you'll build |
+| --- | --- | --- | --- |
+| [1. Understanding LLMs](#module-1-understanding-llms) | 1.1–1.8 | Model behavior, configuration, cost and reliability | [LLM Playground](PROJECTS.md#1-llm-playground) |
+| [2. Structured AI applications](#module-2-structured-ai-applications) | 2.1–2.4 | Prompts, conversation history and validated data | [Request processor](PROJECTS.md#2-request-processor) |
+| [3. Tools, agents and memory](#module-3-tools-agents-and-memory) | 3.1–3.6 | Tool calling, middleware and context management | [Event concierge](PROJECTS.md#3-event-concierge) |
+| [4. Retrieval-augmented generation](#module-4-retrieval-augmented-generation) | 4.1–4.4 | Document search, citations and evaluation | [Policy assistant](PROJECTS.md#4-policy-assistant) |
+| [5. LangGraph workflows](#module-5-langgraph-workflows) | 5.1–5.4 | Routing, persistence, human approval and recovery | [Refund workflow](PROJECTS.md#5-refund-workflow) |
+| [6. Production engineering](#module-6-production-engineering) | 6.1–6.4 | Testing, tracing, security, deployment and monitoring | [Support API](PROJECTS.md#6-support-api) |
+| [7. Independent capstone](#module-7-independent-capstone) | 7.1–7.2 | Incident investigation and release verification | [Encore release](PROJECTS.md#7-encore-release-and-incident-review) |
 
-Review [model behavior](lessons/01/01-understanding-llms/README.md), [your first call](lessons/01/02-first-llm-call/README.md), [output limits](lessons/01/03-model-parameters/README.md), [cost](lessons/01/04-token-usage/README.md), [streaming](lessons/01/05-streaming/README.md) and [error handling](lessons/01/06-error-handling/README.md).
+## Module 1. Understanding LLMs
 
-- [ ] Compare two prompts for the same five-day itinerary. Check for one attraction and one food recommendation per day.
-- [ ] Record time to first text, total response time, token usage and estimated cost alongside task completion.
-- [ ] Simulate a timeout. Show how the Playground distinguishes an incomplete run from a successful response.
+Before you let a large language model (LLM) act for a customer, learn what affects its responses and how to check whether it finished a task.
 
-**What to save** — A comparison table and a recommendation you can defend. Reuse the same measurement approach when evaluating Encore.
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 1.1 | [How does an LLM actually work?](lessons/01/01-understanding-llms/README.md) | Next-token prediction, tokens, temperature, context windows and why separate requests forget information. |
+| 1.2 | [How do you talk to an LLM using Python?](lessons/01/02-first-llm-call/README.md) | Provider choice, API keys, LangChain's chat model interface, `invoke()`, response messages and conversation history. Build a translator. |
+| 1.3 | [How much control do we have over an LLM's responses?](lessons/01/03-model-parameters/README.md) | Temperature, top-p, top-k, output limits, reasoning effort, provider differences and stop reasons. [Lab · Compare output limits](labs/1.3.py) |
+| 1.4 | [How much does an LLM call actually cost?](lessons/01/04-token-usage/README.md) | Usage metadata, input and output rates, cost per task and estimates at scale. [Lab · Calculate cost](labs/1.4.py) |
+| 1.5 | [How does ChatGPT start answering before it finishes thinking?](lessons/01/05-streaming/README.md) | Streaming, response chunks, time to first text, total latency and reconstructing the answer. [Lab · Stream a response](labs/1.5.py) |
+| 1.6 | [What happens when your AI application stops responding?](lessons/01/06-error-handling/README.md) | Authentication, rate limits, timeouts, retries, interrupted streams and error messages. [Lab · Handle errors](labs/1.6.py) |
+| 1.7 | Can you build your own LLM Playground? | Combine configurable requests, streaming, timing, usage and error handling. Compare two prompts on the same task. |
+| 1.8 | Which prompt would you ship, and how would you prove it's better? | Define success criteria, check completeness and justify a prompt choice using quality, latency and cost. |
 
-## 2. Request processor
+<details>
+<summary><strong>Inside Lessons 1.1–1.6</strong> · Jump directly to a section</summary>
 
-> “My show was cancelled. Can I get a refund?”
+**1.1 · How does an LLM actually work?**
 
-- [ ] Extract the intent, leave the booking ID empty and ask for it.
-- [ ] Keep the customer's report separate from the event status returned by the booking system.
-- [ ] Test a follow-up containing only a booking ID. Preserve the original request.
+1. [How does the model choose what comes next?](lessons/01/01-understanding-llms/README.md#1-how-does-the-model-choose-what-comes-next)
+2. [What exactly is a token?](lessons/01/01-understanding-llms/README.md#2-what-exactly-is-a-token)
+3. [What does temperature change?](lessons/01/01-understanding-llms/README.md#3-what-does-temperature-change)
+4. [What is a context window?](lessons/01/01-understanding-llms/README.md#4-what-is-a-context-window)
+5. [Does an LLM remember you?](lessons/01/01-understanding-llms/README.md#5-does-an-llm-remember-you)
+6. [How does everything connect?](lessons/01/01-understanding-llms/README.md#6-how-does-everything-connect)
+7. [What we'll build in Module 1](lessons/01/01-understanding-llms/README.md#7-what-well-build-in-module-1)
 
-**What to save** — A set of example conversations with expected fields. Add at least one case in your own words.
+**1.2 · How do you talk to an LLM using Python?**
 
-## 3. Event concierge
+1. [What's happening behind the chat window?](lessons/01/02-first-llm-call/README.md#1-whats-happening-behind-the-chat-window)
+2. [Why are we using LangChain?](lessons/01/02-first-llm-call/README.md#2-why-are-we-using-langchain)
+3. [Let's make our first LLM call](lessons/01/02-first-llm-call/README.md#3-lets-make-our-first-llm-call)
+4. [What actually happens when you call `invoke()`?](lessons/01/02-first-llm-call/README.md#4-what-actually-happens-when-you-call-invoke)
+5. [What exactly did the model return?](lessons/01/02-first-llm-call/README.md#5-what-exactly-did-the-model-return)
+6. [Can the same model object remember a conversation?](lessons/01/02-first-llm-call/README.md#6-can-the-same-model-object-remember-a-conversation)
+7. [A small challenge — Build a translator](lessons/01/02-first-llm-call/README.md#7-a-small-challenge--build-a-translator)
+8. [How does everything connect?](lessons/01/02-first-llm-call/README.md#8-how-does-everything-connect)
 
-> “Find two tickets in Mumbai for ₹4,000 total, including fees.”
+**1.3 · How much control do we have over an LLM's responses?**
 
-- [ ] With tickets at ₹1,900 each and a ₹100 fee per ticket, accept the exact ₹4,000 total. Raise each fee to ₹101 and reject the ₹4,002 option.
-- [ ] Make the search tool return no results repeatedly. Verify that the agent stops within its call limit and explains what happened.
-- [ ] Save one customer's preferred city. Start a different customer's session and verify it cannot see that preference or the first customer's bookings.
+1. [What are model parameters?](lessons/01/03-model-parameters/README.md#1-what-are-model-parameters)
+2. [Temperature — How predictable should the response be?](lessons/01/03-model-parameters/README.md#2-temperature--how-predictable-should-the-response-be)
+3. [Can we actually configure temperature in Claude?](lessons/01/03-model-parameters/README.md#3-can-we-actually-configure-temperature-in-claude)
+4. [Top-p and top-k — Which tokens should we even consider?](lessons/01/03-model-parameters/README.md#4-top-p-and-top-k--which-tokens-should-we-even-consider)
+5. [Max tokens — How long should the answer be?](lessons/01/03-model-parameters/README.md#5-max-tokens--how-long-should-the-answer-be)
+6. [Reasoning effort — How much work should the model do?](lessons/01/03-model-parameters/README.md#6-reasoning-effort--how-much-work-should-the-model-do)
+7. [Let's experiment with a real model](lessons/01/03-model-parameters/README.md#7-lets-experiment-with-a-real-model)
+8. [Is limiting tokens the best way to get shorter answers?](lessons/01/03-model-parameters/README.md#8-is-limiting-tokens-the-best-way-to-get-shorter-answers)
+9. [How does everything connect?](lessons/01/03-model-parameters/README.md#9-how-does-everything-connect)
 
-**What to save** — A trace of the tool calls and a Python test that checks the total independently of the model's wording.
+**1.4 · How much does an LLM call actually cost?**
 
-## 4. Policy assistant
+1. [What's inside an LLM response?](lessons/01/04-token-usage/README.md#1-whats-inside-an-llm-response)
+2. [Are all tokens priced equally?](lessons/01/04-token-usage/README.md#2-are-all-tokens-priced-equally)
+3. [Let's calculate the cost using Python](lessons/01/04-token-usage/README.md#3-lets-calculate-the-cost-using-python)
+4. [How expensive is that at scale?](lessons/01/04-token-usage/README.md#4-how-expensive-is-that-at-scale)
+5. [A small experiment — Does a longer prompt always cost more?](lessons/01/04-token-usage/README.md#5-a-small-experiment--does-a-longer-prompt-always-cost-more)
 
-> “The date changed. Can I get my money back?”
+**1.5 · How does ChatGPT start answering before it finishes thinking?**
 
-- [ ] Search a small policy collection that includes an archived version. Check which section the search returned before reading the answer.
-- [ ] Verify that the cited passage supports the claim and applies to the event.
-- [ ] Ask about an expense the policies never mention. The assistant should acknowledge the gap and offer escalation.
+1. [Would you rather wait?](lessons/01/05-streaming/README.md#1-would-you-rather-wait)
+2. [What's happening behind the scenes?](lessons/01/05-streaming/README.md#2-whats-happening-behind-the-scenes)
+3. [Let's build it](lessons/01/05-streaming/README.md#3-lets-build-it)
+4. [Practice lab — Stream your first response](lessons/01/05-streaming/README.md#4-practice-lab--stream-your-first-response)
+5. [What if we also need the complete response?](lessons/01/05-streaming/README.md#5-what-if-we-also-need-the-complete-response)
+6. [Does streaming make the model faster or cheaper?](lessons/01/05-streaming/README.md#6-does-streaming-make-the-model-faster-or-cheaper)
 
-**What to save** — A table of questions, expected sources, retrieved sources and answer verdicts. Identify whether each failure came from search or generation.
+**1.6 · What happens when your AI application stops responding?**
 
-## 5. Refund workflow
+1. [Should you always try again?](lessons/01/06-error-handling/README.md#1-should-you-always-try-again)
+2. [How long should your application wait?](lessons/01/06-error-handling/README.md#2-how-long-should-your-application-wait)
+3. [What if the failure is temporary?](lessons/01/06-error-handling/README.md#3-what-if-the-failure-is-temporary)
+4. [What happens when all retries fail?](lessons/01/06-error-handling/README.md#4-what-happens-when-all-retries-fail)
+5. [Practice lab — Build a more reliable travel assistant](lessons/01/06-error-handling/README.md#5-practice-lab--build-a-more-reliable-travel-assistant)
+6. [What if streaming fails halfway through?](lessons/01/06-error-handling/README.md#6-what-if-streaming-fails-halfway-through)
 
-Use a fictional order with two tickets, one of which has been transferred. Define a sample rule that sends transferred tickets to a reviewer. Keep the amounts and payment records in a simulated ledger.
+</details>
 
-- [ ] Verify the customer's identity and ownership before returning booking details. Route the transferred ticket for review.
-- [ ] Restart while the workflow is paused. Verify that only an authorized reviewer can approve the pending request and that rejection creates no payment.
-- [ ] For an approved request, simulate a lost confirmation after the ledger records the refund. Retry the same request and inspect the ledger.
+**[Project 1 · LLM Playground](PROJECTS.md#1-llm-playground)** — Show whether the less expensive prompt still delivers every requested part of an itinerary.
 
-**What to save** — A before-and-after record showing one approved refund, one ledger entry and the same transaction reference on retry.
+## Module 2. Structured AI applications
 
-## 6. Support API
+A customer can describe a problem in a dozen ways. Your application needs a consistent set of fields and a way to ask for missing information.
 
-- [ ] Run a fixed set of fictional requests against two versions. Compare task success, tool calls, latency and estimated cost. Count denied and escalated cases separately.
-- [ ] Test the API as a customer and a reviewer. Include a policy passage that tries to override the approval requirement.
-- [ ] Start the packaged service with a clean configuration, check its health, restart it and recover a pending case. Inspect logs for exposed secrets and unnecessary customer data.
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 2.1 | How does an LLM know what “make it shorter” refers to? | System, human and AI messages, message order and follow-up questions. Interpret a reply that contains only a booking ID. |
+| 2.2 | Can a few examples teach a model to sort unfamiliar requests? | Prompt templates, variables, examples and a set of messages for comparing classifications. |
+| 2.3 | How do you get an answer your Python code can actually use? | Structured output, Pydantic schemas, allowed values, optional fields and validation errors. |
+| 2.4 | When should an AI ask a follow-up question instead of guessing? | Ambiguity, clarification, refusals, customer claims versus verified records and regression tests with pytest. |
 
-**What to save** — A reproducible run command, evaluation results and a trace explaining one failed case.
+**[Project 2 · Request processor](PROJECTS.md#2-request-processor)** — Extract the customer's intent and request the missing booking ID without inventing one.
 
-## Capstone review
+## Module 3. Tools, agents and memory
 
-Hand the application to someone else with your setup instructions and fictional data. Ask them to try these scenarios without coaching.
+An agent can choose to look up an event or inspect a booking. You decide which functions it can call, what data it sees and when it must stop.
 
-| Scenario | Evidence to show |
-| --- | --- |
-| A customer asks about a postponed event | The response cites the applicable policy and identifies anything still unverified. |
-| A customer supplies someone else's booking ID | The service refuses access without revealing booking details. |
-| A reviewer declines a refund | The case records the decision and the ledger stays unchanged. |
-| Confirmation is lost after an approved refund | A retry returns the existing transaction and the ledger contains one refund. |
-| A policy changes | A failing test reproduces the outdated answer. The fix selects the correct source and passes the earlier cases. |
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 3.1 | How can an LLM look up information it was never trained on? | Type hints, decorators, descriptions, input schemas and validation. Build event search, availability and booking tools. |
+| 3.2 | When an LLM calls a tool, who actually runs the code? | Bind tools to a model, inspect a tool call, validate arguments, execute Python and return the matching tool result by hand. |
+| 3.3 | How does an agent decide what to do next? | Model and tool loops, `create_agent`, state, streamed updates and stopping conditions. Trace a multi-step search. |
+| 3.4 | What stops an agent from calling the same tool forever? | Built-in and custom middleware for model and tool calls, execution limits, selective retries and fallback behavior. |
+| 3.5 | How does an agent remember you without mixing you up with someone else? | Short-term memory, conversation threads, saved state, trusted user identity and isolated booking access. |
+| 3.6 | What should an agent remember tomorrow, and what should it forget? | Long-term preferences, memory stores and context engineering. Select relevant history and tools, then trim or summarize long conversations. |
 
-**Independent challenge** — Choose one new business requirement. Write the expected behavior before changing the code, implement the smallest change and rerun the suite. Explain one decision you left to the model, one you enforced in Python and one you reserved for a person.
+**[Project 3 · Event concierge](PROJECTS.md#3-event-concierge)** — Find tickets within a total budget, include fees and prove that one customer cannot read another customer's bookings.
 
-[Back to the lesson plan](README.md#what-youll-build-next)
+## Module 4. Retrieval-augmented generation
+
+Refund policies change. Retrieval-augmented generation (RAG) gives the model relevant documents to consult when answering a question.
+
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 4.1 | How can a search for “money back” find a page about refunds? | Embeddings, vectors, similarity and paraphrases. Match “money back” to a passage about refunds. |
+| 4.2 | How do you turn a pile of documents into a searchable knowledge base? | Document loading, chunk size, overlap, vector stores, source metadata and filters for policy versions. |
+| 4.3 | Can your AI show exactly where it found an answer? | Two-step RAG, relevant passages, citations, unsupported claims and what to do when evidence is missing. |
+| 4.4 | Did the AI get it wrong, or did it read the wrong page? | Expected sources, retrieval checks, answer quality and citation accuracy. Compare always retrieving first with letting an agent call a search tool. |
+
+**[Project 4 · Policy assistant](PROJECTS.md#4-policy-assistant)** — Cite the policy that applies to the event and recognize questions the documents cannot answer.
+
+## Module 5. LangGraph workflows
+
+An agent can investigate a refund. A workflow makes sure the application checks ownership, applies the rules and records approval before any simulated payment.
+
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 5.1 | When do you need an agent, and when is a Python function enough? | Agents versus workflows, typed state, LangGraph nodes, edges and state updates. Map the refund process. |
+| 5.2 | How do you make sure an AI follows your business rules? | Conditional branches, ownership checks, ticket transfers, eligibility rules, amount calculations and escalation summaries. |
+| 5.3 | Can an agent wait for a human and pick up where it left off? | Persistent checkpoints, interrupts, reviewer authorization, approval, rejection and recovery after a restart. |
+| 5.4 | What if the payment went through but your app never got the reply? | Durable execution, retries and idempotency. Reuse a transaction identifier and check the ledger to prevent duplicate payments. |
+
+**[Project 5 · Refund workflow](PROJECTS.md#5-refund-workflow)** — Restart a pending case and demonstrate that retrying a completed request leaves exactly one refund in the ledger.
+
+## Module 6. Production engineering
+
+Make Encore accessible to another application and give its operator a way to investigate errors without exposing customer data.
+
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 6.1 | How do you know your agent got better after you changed the prompt? | LangSmith traces, evaluation datasets, repeatable tests, task success, latency, cost and comparing releases. |
+| 6.2 | How do you turn a local Python script into an AI service? | FastAPI endpoints, request validation, authentication, customer and reviewer permissions and persistent case records. |
+| 6.3 | What if a document tells your agent to ignore its instructions? | Prompt injection in messages and retrieved documents, cross-account access, sensitive data in traces and approval checks. |
+| 6.4 | It works on your laptop. Will it survive a server restart? | Docker, configuration, secrets, persistent storage, health checks, logs and restart tests. |
+
+**Integration demonstration** — Compare a direct booking lookup with the same tool exposed through a Model Context Protocol (MCP) server. Decide when several clients would benefit from sharing that integration.
+
+**[Project 6 · Support API](PROJECTS.md#6-support-api)** — Deploy the service, verify access restrictions and use a trace to explain one failure.
+
+## Module 7. Independent capstone
+
+Bring the earlier projects together. Another developer should be able to run the service and verify your results from the material you provide.
+
+| Lesson | Topic | Subtopics and practice |
+| --- | --- | --- |
+| 7.1 | Your agent gave the wrong answer in production. Where do you look first? | Reproduce a stale citation, duplicate refund attempt or spike in model calls. Isolate the cause, fix it and add a regression test. |
+| 7.2 | Would you trust your agent with real users? | Reproducible setup, architecture diagram, evaluation report, failure recovery demo and known limitations. Explain where the model, code and human reviewer each make decisions. |
+
+**[Project 7 · Encore release and incident review](PROJECTS.md#7-encore-release-and-incident-review)** — Demonstrate a complete case and handle a new requirement independently. Use the [capstone review](PROJECTS.md#capstone-review) to verify the release.
+
+[Course home](README.md) · [All projects](PROJECTS.md) · [Future specializations](FUTURE_COURSES.md)

@@ -250,4 +250,4 @@ Our **LLM Playground** will let you send a prompt from Python, change instructio
 
 **Up next** — In [Lesson 1.2](../02-first-llm-call/README.md), we'll follow one message from Python through LangChain to Claude and back.
 
-[Back to the 15-module roadmap](../../../ROADMAP.md)
+[Back to the course roadmap](../../../ROADMAP.md)
