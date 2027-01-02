@@ -15,6 +15,7 @@ wheels/
 !/.python-version
 !/README.md
 !/ROADMAP.md
+!/FUTURE_COURSES.md
 !/lessons/
 !/labs/
 !/main.py
